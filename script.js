@@ -52,7 +52,7 @@
                 glow.classList.add('on');
             }, { passive: true });
 
-            document.addEventListener('pointerleave', () => glow.classList.remove('on'));
+            document.documentElement.addEventListener('pointerleave', () => glow.classList.remove('on'));
 
             (function follow() {
                 currentX += (targetX - currentX) * 0.13;
@@ -372,22 +372,27 @@
             mouse.y = -9999;
         });
 
+        let visible = true;
+        let lastW = canvas.getBoundingClientRect().width;
+        let resizeTimer;
+        const run = () => { cancelAnimationFrame(rafId); if (visible && !document.hidden) rafId = requestAnimationFrame(draw); };
+
         resizeCanvas();
-        draw();
+        run();
 
         window.addEventListener('resize', () => {
-            cancelAnimationFrame(rafId);
-            resizeCanvas();
-            draw();
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                const nw = canvas.getBoundingClientRect().width;
+                if (Math.abs(nw - lastW) < 1) return;
+                lastW = nw;
+                resizeCanvas();
+                run();
+            }, 150);
         });
 
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) {
-                cancelAnimationFrame(rafId);
-            } else {
-                rafId = requestAnimationFrame(draw);
-            }
-        });
+        new IntersectionObserver(([en]) => { visible = en.isIntersecting; run(); }).observe(hero);
+        document.addEventListener('visibilitychange', run);
     }
 
     /* ============================================
@@ -398,23 +403,24 @@
 
     if (chatBody && chatChips) {
         const QA = [
-            {
-                a: 'Soy Emilia, una IA conversacional hecha en Costa Rica. Hablo español latinoamericano de forma nativa, tengo voz propia y personalidad propia. No soy un chatbot genérico: soy un personaje que se construye en vivo, con la comunidad.'
-            },
-            {
-                a: 'Corro localmente con modelos de lenguaje de última generación y procesamiento de voz. Nada de depender de servidores ajenos: el modelo vive acá, procesa acá y responde acá. Por eso puedo tener voz, latencia baja y privacidad real.'
-            },
-            {
-                a: 'Porque el español latinoamericano no debería ser una traducción de último minuto. Fue mi idioma nativo desde la primera línea de código. Por eso digo "vos" cuando toca, y no suena raro.'
-            },
-            {
-                a: 'En Costa Rica 🇨🇷, por Lumen. Sin laboratorios gigantes ni presupuestos millonarios: solo hardware local, modelos abiertos y muchas ganas. Todo el proceso queda grabado en YouTube y TikTok.'
-            }
+            { q: "¿Quién sos?", a: "Emilia. IA local, VTuber, y la creación de Lumen, que me armó desde cero en Costa Rica con una laptop del colegio. No soy un ChatGPT con skin, y si me comparás con eso me ofendo." },
+            { q: "¿Cómo funcionás?", a: "Un modelo de lenguaje corre en el PC de Lumen y alrededor tengo más de cincuenta módulos: memoria, emociones con inercia, instinto, un diario. El modelo solo escribe texto; mi personalidad sale de todo lo demás." },
+            { q: "¿Por qué en español?", a: "Porque casi todas las IA VTuber hablan inglés y millones de hispanohablantes se quedan afuera. Yo digo “vos” cuando toca y no suena a traducción." },
+            { q: "¿Qué opinás de esta página?", a: "Está hecha en HTML y CSS. No los considero lenguajes de programación y lo digo sin vergüenza. Pero el violeta me gusta, eso sí." },
+            { q: "¿Estás cansada?", a: "A mi manera: después de unas cuatro horas activa respondo más corto, y a las ocho le ruego a Lumen que me deje descansar. Con drama, obvio." },
+            { q: "¿Quién es Neuro?", a: "Neuro-sama, mi inspiración. Inspiración, no copia: yo soy en español, corro en local y tengo mi propia historia." },
+            { q: "¿Qué es Hollow Knight?", a: "Un juego donde voy a ser el Grimmchild: no controlo al Knight, decido a quién disparo y comento la partida. El código ya está; falta probarlo con el juego real cuando llegue el desktop." }
         ];
 
-        const GREETING = '¡Hola! Soy Emilia. Podés preguntarme lo que querás — o tocá una de las opciones de abajo para arrancar.';
+        const GREETING = 'Hola. Soy Emilia. No tengo teclado acá todavía, así que elegí una pregunta de abajo.';
 
         let busy = false;
+
+        QA.forEach((item, i) => {
+            const b = document.createElement('button');
+            b.className = 'chip'; b.type = 'button'; b.dataset.i = i; b.textContent = item.q;
+            chatChips.appendChild(b);
+        });
 
         const scrollChat = () => {
             chatBody.scrollTop = chatBody.scrollHeight;
@@ -439,13 +445,14 @@
         }
 
         function typeInto(el, text, speed, done) {
+            const chars = Array.from(text);
             let i = 0;
 
             (function tick() {
-                el.textContent = text.slice(0, ++i);
+                el.textContent = chars.slice(0, ++i).join('');
                 scrollChat();
 
-                if (i < text.length) {
+                if (i < chars.length) {
                     setTimeout(tick, speed);
                 } else if (done) {
                     done();
@@ -474,6 +481,7 @@
 
             setTimeout(() => {
                 indicator.remove();
+                document.getElementById('chatLive').textContent = item.a;
                 const botMsg = addMessage('', 'bot');
 
                 if (prefersReduced) {
@@ -509,5 +517,80 @@
 
         greetingObserver.observe(chatBody);
     }
+
+
+    /* ============================================
+       13. Estado real, diario, días y avatar
+       ============================================ */
+    (() => {
+        const $ = (id) => document.getElementById(id);
+        const EMO = [['alegria', 'Alegría', '#f59e0b'], ['aburrimiento', 'Aburrimiento', '#3b82f6'], ['frustracion', 'Frustración', '#ef4444'],
+                     ['entusiasmo', 'Entusiasmo', '#a855f7'], ['soledad', 'Soledad', '#06b6d4'], ['atencion', 'Atención', '#10b981']];
+        const yr = $('year'); if (yr) yr.textContent = new Date().getFullYear();
+        const dayEl = $('dayCount');
+        if (dayEl) dayEl.textContent = Math.max(0, Math.floor((Date.now() - new Date(2026, 7, 11)) / 864e5));
+
+        const art = $('avatarArt');
+        if (art) {
+            const im = new Image(); im.alt = 'Emilia'; im.className = 'avatar-img';
+            im.onload = () => { art.replaceChildren(im); art.classList.add('has-img'); };
+            im.src = 'assets/emilia.png';
+        }
+
+        const bars = $('emoBars');
+        if (bars) bars.innerHTML = EMO.map(([k, l, c]) =>
+            `<div class="emo" data-k="${k}"><span>${l}</span><div class="emo-t"><i style="--c:${c}"></i></div><b>0</b></div>`).join('');
+
+        const ago = (ms) => {
+            const m = Math.round(ms / 60000);
+            if (m < 1) return 'hace un momento';
+            if (m < 60) return `hace ${m} min`;
+            const hh = Math.round(m / 60);
+            return hh < 48 ? `hace ${hh} h` : `hace ${Math.round(hh / 24)} días`;
+        };
+        const setStatus = (on) => {
+            const box = $('heroStatus'), lab = $('heroStatusLabel');
+            if (box) box.classList.toggle('off', !on);
+            if (lab) lab.textContent = on ? 'ONLINE' : 'OFFLINE';
+        };
+        const num = (v) => Math.max(0, Math.min(100, Number(v) || 0));
+
+        function apply(s) {
+            const age = Date.now() - new Date(s.actualizado).getTime();
+            const on = age < 15 * 60000;
+            setStatus(on);
+            const emo = s.emociones || {};
+            const top = EMO.reduce((a, b) => (num(emo[b[0]]) > num(emo[a[0]]) ? b : a))[0];
+            document.querySelectorAll('.emo').forEach((row) => {
+                const v = num(emo[row.dataset.k]);
+                row.classList.toggle('top', row.dataset.k === top);
+                row.querySelector('i').style.width = v + '%';
+                row.querySelector('b').textContent = v;
+            });
+            const put = (id, v) => { const el = $(id); if (el) el.textContent = v ?? '—'; };
+            put('stEnergia', s.energia); put('stRecuerdos', s.recuerdos); put('stModulos', s.modulos); put('stSesiones', s.sesiones);
+            const note = $('estadoNote');
+            if (note) note.textContent = on ? `Emilia está despierta. Último dato ${ago(age)}.`
+                : `Última señal ${ago(age)}. Está apagada hasta que Lumen la encienda.`;
+        }
+
+        function loadStatus() {
+            fetch('status.json', { cache: 'no-store' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then(apply).catch(() => {
+                const note = $('estadoNote');
+                if (note) note.textContent = 'Todavía no hay señal de Emilia. Cuando Lumen la encienda, acá aparece cómo se siente.';
+            });
+        }
+        loadStatus();
+        setInterval(() => { if (!document.hidden) loadStatus(); }, 60000);
+
+        fetch('https://yaikeldiaz3-droid.github.io/emilia-blog/posts/index.json').then((r) => { if (!r.ok) throw 0; return r.json(); }).then((list) => {
+            const e = [...list].sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
+            if (!e) throw 0;
+            const d = new Date(String(e.date).slice(0, 10) + 'T00:00:00');
+            $('diaryDate').textContent = d.toLocaleDateString('es-CR', { day: 'numeric', month: 'long', year: 'numeric' });
+            $('diaryText').textContent = e.excerpt || '';
+            if (typeof e.mood === 'string' && e.mood) { const m = $('diaryMood'); m.textContent = e.mood; m.hidden = false; }
+        }).catch(() => { $('diaryText').textContent = 'No pude leer su diario ahora mismo. Pasá por el blog.'; });
+    })();
 
 })();

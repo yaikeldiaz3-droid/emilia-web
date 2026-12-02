@@ -4,10 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emilia — IA conversacional en español</title>
+    <title>Emilia — VTuber de IA en español</title>
     <meta name="description"
-        content="Emilia es una IA conversacional en español latinoamericano, construida en Costa Rica.">
+        content="Emilia es una VTuber de IA en español, con memoria y emociones propias, construida en Costa Rica.">
     <meta name="theme-color" content="#07060D">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Emilia — VTuber de IA en español">
+    <meta property="og:description" content="Memoria, emociones y un diario propio. Hecha en Costa Rica.">
+    <meta property="og:url" content="https://yaikeldiaz3-droid.github.io/emilia-web/">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23C084FC' d='M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z'/%3E%3C/svg%3E">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +53,9 @@
             </a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#about">Sobre Emilia</a></li>
+                <li><a href="#estado">Ahora</a></li>
                 <li><a href="#chat">Hablar</a></li>
+                <li><a href="#historia">Historia</a></li>
                 <li><a href="#watch">Seguir</a></li>
             </ul>
             <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false"
@@ -64,14 +72,13 @@
         <div class="hero-inner">
 
             <div class="hero-text">
-                <p class="eyebrow"><span class="eyebrow-dot"></span>Inteligencia Artificial · Costa Rica</p>
+                <p class="eyebrow"><span class="eyebrow-dot"></span>VTuber con IA local · Costa Rica</p>
                 <h1 class="hero-title">
                     <span class="title-main">Emilia</span>
                     <span class="title-sub">La IA que <em>entiende</em><br>tu idioma.</span>
                 </h1>
                 <p class="hero-desc">
-                    Un asistente conversacional en español latinoamericano, construido desde cero para quienes los
-                    asistentes de IA nunca pensaron primero.
+                    Una VTuber de IA con memoria, emociones y un diario propio. Su cerebro corre en local, habla español latinoamericano y la construye un dev de 20 años en Costa Rica.
                 </p>
                 <div class="hero-ctas">
                     <a href="https://youtube.com/@lumen3_llm" target="_blank" rel="noopener"
@@ -96,10 +103,8 @@
                     <div class="orbit orbit-a"><span class="orbit-dot"></span></div>
                     <div class="orbit orbit-b"><span class="orbit-dot"></span></div>
                     <div class="avatar-core">
-                        <span class="avatar-letter">E</span>
-                        <div class="avatar-status">
-                            <span class="status-dot"></span>
-                            <span class="status-label">ONLINE</span>
+                        <span class="avatar-letter" id="avatarArt"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDE9F6"/><stop offset="1" stop-color="#C084FC"/></linearGradient></defs><path fill="url(#sg)" d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg></span>
+                        <div class="avatar-status off" id="heroStatus"><span class="status-dot"></span><span class="status-label" id="heroStatusLabel">OFFLINE</span>
                         </div>
                     </div>
                 </div>
@@ -123,7 +128,7 @@
                 <span>Voz en vivo</span><i>◆</i>
                 <span>Costa Rica</span><i>◆</i>
                 <span>Construida en público</span><i>◆</i>
-                <span>Cero servidores ajenos</span><i>◆</i>
+                <span>Cerebro local</span><i>◆</i>
             </div>
             <div class="marquee-group">
                 <span>Español latinoamericano</span><i>◆</i>
@@ -131,7 +136,7 @@
                 <span>Voz en vivo</span><i>◆</i>
                 <span>Costa Rica</span><i>◆</i>
                 <span>Construida en público</span><i>◆</i>
-                <span>Cero servidores ajenos</span><i>◆</i>
+                <span>Cerebro local</span><i>◆</i>
             </div>
         </div>
     </div>
@@ -147,8 +152,7 @@
                 <article class="about-card card-glow tilt reveal">
                     <span class="card-icon">🧠</span>
                     <h3>IA Conversacional</h3>
-                    <p>Corre localmente con modelos de última generación y procesamiento de voz, sin depender de
-                        servidores externos.</p>
+                    <p>Su modelo de lenguaje corre en el PC de Lumen, sin APIs externas para pensar. El reconocimiento de voz todavía usa un servicio externo y pasa a local con el desktop.</p>
                 </article>
                 <article class="about-card card-glow tilt reveal">
                     <span class="card-icon">🇨🇷</span>
@@ -159,20 +163,48 @@
                 <article class="about-card card-glow tilt reveal">
                     <span class="card-icon">🎭</span>
                     <h3>Personalidad propia</h3>
-                    <p>No es solo una herramienta. Tiene avatar, voz y emociones propias — construida en vivo, en
-                        público, con la comunidad.</p>
+                    <p>No es una herramienta. Tiene memoria, emociones con inercia, instinto y un diario donde escribe con voz propia. Construida en público.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESTADO -->
+    <section class="section" id="estado">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">Ahora mismo</p>
+                <h2 class="section-title">Cómo está<br>Emilia hoy.</h2>
+                <p class="section-sub" id="estadoNote">Su estado real, tomado de sus módulos. Solo se actualiza cuando Lumen la enciende.</p>
+            </div>
+            <div class="estado-grid">
+                <div class="panel reveal">
+                    <div class="panel-head"><span>Emociones</span><span class="day-pill">Día <b id="dayCount">0</b> de existencia</span></div>
+                    <div class="emo-bars" id="emoBars"></div>
+                    <div class="stat-row">
+                        <div><b id="stEnergia">—</b><span>energía</span></div>
+                        <div><b id="stRecuerdos">—</b><span>recuerdos</span></div>
+                        <div><b id="stModulos">—</b><span>módulos</span></div>
+                        <div><b id="stSesiones">—</b><span>sesiones</span></div>
+                    </div>
+                </div>
+                <article class="panel diary reveal">
+                    <div class="panel-head"><span>Su diario</span><span class="mood" id="diaryMood" hidden></span></div>
+                    <p class="diary-date" id="diaryDate"></p>
+                    <p class="diary-text" id="diaryText">Leyendo lo último que escribió…</p>
+                    <a class="diary-link" href="https://yaikeldiaz3-droid.github.io/emilia-blog/" target="_blank" rel="noopener">Leer el blog →</a>
                 </article>
             </div>
         </div>
     </section>
 
     <!-- CHAT DEMO -->
-    <section class="section chat-section" id="chat">
+    <section class="section chat-section surface" id="chat">
         <div class="container">
             <div class="section-header">
                 <p class="eyebrow">Demo interactiva</p>
                 <h2 class="section-title">Probalo vos mismo.</h2>
-                <p class="section-sub">Una conversación real con Emilia. Elegí una pregunta y mirá cómo responde.</p>
+                <p class="section-sub">Respuestas pregrabadas con su forma de hablar. La Emilia de verdad corre en local, en el PC de Lumen.</p>
             </div>
 
             <div class="chat-wrap reveal">
@@ -186,15 +218,36 @@
                         <span class="chat-badge">DEMO</span>
                     </div>
 
-                    <div class="chat-body" id="chatBody" aria-live="polite"></div>
+                    <div class="chat-body" id="chatBody"></div>
+                    <div class="sr-only" id="chatLive" aria-live="polite"></div>
 
-                    <div class="chat-chips" id="chatChips">
-                        <button class="chip" data-i="0" type="button">¿Quién sos?</button>
-                        <button class="chip" data-i="1" type="button">¿Cómo funcionás?</button>
-                        <button class="chip" data-i="2" type="button">¿Por qué en español?</button>
-                        <button class="chip" data-i="3" type="button">¿Dónde te crearon?</button>
-                    </div>
+                    <div class="chat-chips" id="chatChips"></div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTORIA -->
+    <section class="section" id="historia">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">Su historia</p>
+                <h2 class="section-title">De una laptop<br>del colegio.</h2>
+            </div>
+            <ol class="timeline">
+                <li class="tl done reveal"><time>11 ago 2026</time><h3>Primera vez que habló</h3><p>En la laptop del colegio. Respondió sola y generó su primera idea.</p></li>
+                <li class="tl done reveal"><time>30 ago 2026</time><h3>Primer video</h3><p>Su debut en YouTube.</p></li>
+                <li class="tl done reveal"><time>6 sep 2026</time><h3>Primer stream</h3><p>Veinte minutos de prueba en Twitch.</p></li>
+                <li class="tl next reveal"><time>Próximo</time><h3>El despertar</h3><p>Desktop con RTX 4070 Super: modelo más grande, visión real, voz propia y avatar animado.</p></li>
+                <li class="tl later reveal"><time>Después</time><h3>Stream en solitario</h3><p>Emilia transmitiendo sola, con chat real y su diario cada noche.</p></li>
+            </ol>
+            <div class="hk reveal">
+                <span class="card-icon">🎮</span>
+                <div>
+                    <h3>Hollow Knight: Emilia es el Grimmchild</h3>
+                    <p>No controla al Knight: decide a quién disparar, cambia de táctica según el peligro y comenta la partida en voz alta. El código ya está escrito; falta probarlo con el juego real.</p>
+                </div>
+                <span class="chat-badge">PRÓXIMAMENTE</span>
             </div>
         </div>
     </section>
@@ -203,8 +256,8 @@
     <section class="section watch" id="watch">
         <div class="container">
             <div class="section-header">
-                <p class="eyebrow">Síguenos</p>
-                <h2 class="section-title">Mira cómo se construye.</h2>
+                <p class="eyebrow">Seguila</p>
+                <h2 class="section-title">Mirá cómo se construye.</h2>
             </div>
             <div class="social-grid">
 
@@ -252,7 +305,20 @@
                         <span class="social-cta">Ver perfil →</span>
                     </div>
                 </a>
+                <a href="https://twitch.tv/lumen_llm" target="_blank" rel="noopener" class="social-card card-glow tilt reveal" data-platform="twitch">
+                    <div class="social-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></div>
+                    <div class="social-info"><span class="social-platform">Twitch</span><span class="social-handle">lumen_llm</span><span class="social-cta">Ver directos →</span></div>
+                </a>
 
+                <a href="https://github.com/yaikeldiaz3-droid/emilia-core" target="_blank" rel="noopener" class="social-card card-glow tilt reveal" data-platform="github">
+                    <div class="social-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div>
+                    <div class="social-info"><span class="social-platform">GitHub</span><span class="social-handle">emilia-core</span><span class="social-cta">Ver el código →</span></div>
+                </a>
+
+                <a href="https://yaikeldiaz3-droid.github.io/emilia-blog/" target="_blank" rel="noopener" class="social-card card-glow tilt reveal" data-platform="blog">
+                    <div class="social-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4zM8 9h8M8 13h6"/></svg></div>
+                    <div class="social-info"><span class="social-platform">Su diario</span><span class="social-handle">emilia-blog</span><span class="social-cta">Leer entradas →</span></div>
+                </a>
             </div>
         </div>
     </section>
@@ -265,7 +331,7 @@
                 <p>Construida con ❤️ en Costa Rica.<br>Un proyecto de <a href="https://tiktok.com/@lumen3_llm"
                         target="_blank" rel="noopener">Lumen</a>.</p>
             </div>
-            <p class="footer-copy">© 2025 Lumen. Todos los derechos reservados.</p>
+            <p class="footer-copy">© <span id="year">2026</span> Lumen · <a href="mailto:lumencontact3@gmail.com">lumencontact3@gmail.com</a></p>
         </div>
     </footer>
 
