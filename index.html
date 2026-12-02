@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emilia — IA conversacional en español</title>
+    <meta name="description"
+        content="Emilia es una IA conversacional en español latinoamericano, construida en Costa Rica.">
+    <meta name="theme-color" content="#07060D">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:ital,wght@0,400;0,500;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <noscript>
+        <style>
+            .reveal {
+                opacity: 1 !important;
+                translate: 0 0 !important;
+            }
+
+            .section-title .word-inner {
+                translate: 0 0 !important;
+            }
+        </style>
+    </noscript>
+</head>
+
+<body>
+
+    <!-- Progreso de scroll -->
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+    <!-- Halo que sigue al cursor -->
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#home" class="nav-logo">
+                <span class="logo-name">Emilia</span>
+                <span class="logo-tag">by Lumen</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">Sobre Emilia</a></li>
+                <li><a href="#chat">Hablar</a></li>
+                <li><a href="#watch">Seguir</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false"
+                aria-controls="navLinks">
+                <span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <canvas class="hero-canvas" id="neural-canvas" aria-hidden="true"></canvas>
+
+        <div class="hero-inner">
+
+            <div class="hero-text">
+                <p class="eyebrow"><span class="eyebrow-dot"></span>Inteligencia Artificial · Costa Rica</p>
+                <h1 class="hero-title">
+                    <span class="title-main">Emilia</span>
+                    <span class="title-sub">La IA que <em>entiende</em><br>tu idioma.</span>
+                </h1>
+                <p class="hero-desc">
+                    Un asistente conversacional en español latinoamericano, construido desde cero para quienes los
+                    asistentes de IA nunca pensaron primero.
+                </p>
+                <div class="hero-ctas">
+                    <a href="https://youtube.com/@lumen3_llm" target="_blank" rel="noopener"
+                        class="btn btn-primary magnetic">
+                        Ver en YouTube
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                    <a href="https://tiktok.com/@lumen3_llm" target="_blank" rel="noopener"
+                        class="btn btn-ghost magnetic">
+                        Seguir en TikTok
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="pulse-container" id="pulse">
+                    <div class="pulse-ring ring-1"></div>
+                    <div class="pulse-ring ring-2"></div>
+                    <div class="pulse-ring ring-3"></div>
+                    <div class="orbit orbit-a"><span class="orbit-dot"></span></div>
+                    <div class="orbit orbit-b"><span class="orbit-dot"></span></div>
+                    <div class="avatar-core">
+                        <span class="avatar-letter">E</span>
+                        <div class="avatar-status">
+                            <span class="status-dot"></span>
+                            <span class="status-label">ONLINE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-bg"></div>
+
+        <a href="#about" class="scroll-hint" aria-label="Bajar a la siguiente sección">
+            <span></span>
+        </a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <div class="marquee-group">
+                <span>Español latinoamericano</span><i>◆</i>
+                <span>Modelos locales</span><i>◆</i>
+                <span>Voz en vivo</span><i>◆</i>
+                <span>Costa Rica</span><i>◆</i>
+                <span>Construida en público</span><i>◆</i>
+                <span>Cero servidores ajenos</span><i>◆</i>
+            </div>
+            <div class="marquee-group">
+                <span>Español latinoamericano</span><i>◆</i>
+                <span>Modelos locales</span><i>◆</i>
+                <span>Voz en vivo</span><i>◆</i>
+                <span>Costa Rica</span><i>◆</i>
+                <span>Construida en público</span><i>◆</i>
+                <span>Cero servidores ajenos</span><i>◆</i>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">¿Qué es Emilia?</p>
+                <h2 class="section-title">No otro chatbot.<br>Un personaje real.</h2>
+            </div>
+            <div class="about-grid">
+                <article class="about-card card-glow tilt reveal">
+                    <span class="card-icon">🧠</span>
+                    <h3>IA Conversacional</h3>
+                    <p>Corre localmente con modelos de última generación y procesamiento de voz, sin depender de
+                        servidores externos.</p>
+                </article>
+                <article class="about-card card-glow tilt reveal">
+                    <span class="card-icon">🇨🇷</span>
+                    <h3>Español primero</h3>
+                    <p>Diseñada para el español latinoamericano — no como traducción, sino como idioma nativo. Emilia
+                        habla como vos.</p>
+                </article>
+                <article class="about-card card-glow tilt reveal">
+                    <span class="card-icon">🎭</span>
+                    <h3>Personalidad propia</h3>
+                    <p>No es solo una herramienta. Tiene avatar, voz y emociones propias — construida en vivo, en
+                        público, con la comunidad.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAT DEMO -->
+    <section class="section chat-section" id="chat">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">Demo interactiva</p>
+                <h2 class="section-title">Probalo vos mismo.</h2>
+                <p class="section-sub">Una conversación real con Emilia. Elegí una pregunta y mirá cómo responde.</p>
+            </div>
+
+            <div class="chat-wrap reveal">
+                <div class="chat">
+                    <div class="chat-head">
+                        <div class="chat-avatar">E</div>
+                        <div class="chat-meta">
+                            <span class="chat-name">Emilia</span>
+                            <span class="chat-status"><i></i>en línea · es-CR</span>
+                        </div>
+                        <span class="chat-badge">DEMO</span>
+                    </div>
+
+                    <div class="chat-body" id="chatBody" aria-live="polite"></div>
+
+                    <div class="chat-chips" id="chatChips">
+                        <button class="chip" data-i="0" type="button">¿Quién sos?</button>
+                        <button class="chip" data-i="1" type="button">¿Cómo funcionás?</button>
+                        <button class="chip" data-i="2" type="button">¿Por qué en español?</button>
+                        <button class="chip" data-i="3" type="button">¿Dónde te crearon?</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WATCH / FOLLOW -->
+    <section class="section watch" id="watch">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">Síguenos</p>
+                <h2 class="section-title">Mira cómo se construye.</h2>
+            </div>
+            <div class="social-grid">
+
+                <a href="https://youtube.com/@lumen3_llm" target="_blank" rel="noopener"
+                    class="social-card card-glow tilt reveal" data-platform="youtube">
+                    <div class="social-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                        </svg>
+                    </div>
+                    <div class="social-info">
+                        <span class="social-platform">YouTube</span>
+                        <span class="social-handle">@lumen3_llm</span>
+                        <span class="social-cta">Ver canal →</span>
+                    </div>
+                </a>
+
+                <a href="https://tiktok.com/@lumen3_llm" target="_blank" rel="noopener"
+                    class="social-card card-glow tilt reveal" data-platform="tiktok">
+                    <div class="social-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.19 8.19 0 0 0 4.79 1.54V6.79a4.85 4.85 0 0 1-1.02-.1z" />
+                        </svg>
+                    </div>
+                    <div class="social-info">
+                        <span class="social-platform">TikTok</span>
+                        <span class="social-handle">@lumen3_llm</span>
+                        <span class="social-cta">Ver perfil →</span>
+                    </div>
+                </a>
+
+                <a href="https://instagram.com/lumen3_llm" target="_blank" rel="noopener"
+                    class="social-card card-glow tilt reveal" data-platform="instagram">
+                    <div class="social-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+                        </svg>
+                    </div>
+                    <div class="social-info">
+                        <span class="social-platform">Instagram</span>
+                        <span class="social-handle">@lumen3_llm</span>
+                        <span class="social-cta">Ver perfil →</span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="footer-logo">Emilia</span>
+                <p>Construida con ❤️ en Costa Rica.<br>Un proyecto de <a href="https://tiktok.com/@lumen3_llm"
+                        target="_blank" rel="noopener">Lumen</a>.</p>
+            </div>
+            <p class="footer-copy">© 2025 Lumen. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
